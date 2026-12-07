@@ -202,6 +202,7 @@ export default function AbioticHome() {
 
         <ul className="ah-nav-links">
           <li><a href="#mission">Mission</a></li>
+          <li><Link to="/advance" style={{ color: 'var(--green-mid, #2d9c6e)', fontWeight: 500 }}>Advances</Link></li>
           <li><Link to="/research" style={{ color: 'var(--green-mid, #2d9c6e)', fontWeight: 500 }}>Research &amp; Publications →</Link></li>
           <li><Link to="/nutrition/contact">Contact</Link></li>
         </ul>
@@ -305,6 +306,7 @@ export default function AbioticHome() {
           <p className="ah-footer-tagline">Molecular Pathway Intelligence · Inquiries: <a href="mailto:hello@bld.co.ke" style={{ color: 'inherit' }}>hello@bld.co.ke</a></p>
         </div>
         <div style={{ display: 'flex', gap: '1.8rem', fontFamily: 'var(--mono, "DM Mono")', fontSize: '0.8rem' }}>
+          <Link to="/advance" style={{ color: 'inherit', textDecoration: 'none' }}>Advances</Link>
           <Link to="/research" style={{ color: 'inherit', textDecoration: 'none' }}>Research</Link>
           <Link to="/nutrition" style={{ color: 'inherit', textDecoration: 'none' }}>Nutrition</Link>
           <Link to="/nutrition/contact" style={{ color: 'inherit', textDecoration: 'none' }}>Contact</Link>

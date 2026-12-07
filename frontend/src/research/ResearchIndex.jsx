@@ -91,9 +91,26 @@ export default function ResearchIndex() {
                 </div>
               )}
 
-              <Link to={`/research/${article.slug}`} className="rs-read-link">
-                Read Publication →
-              </Link>
+              <div className="rs-card-actions">
+                <Link to={`/research/${article.slug}`} className="rs-read-link">
+                  Read Publication →
+                </Link>
+                {article.pdfUrl && (
+                  <a href={article.pdfUrl} target="_blank" rel="noopener noreferrer" className="rs-sec-link">
+                    Download PDF ↗
+                  </a>
+                )}
+                {article.repoUrl && (
+                  <a href={article.repoUrl} target="_blank" rel="noopener noreferrer" className="rs-sec-link">
+                    GitHub Benchmark ↗
+                  </a>
+                )}
+                {article.advanceUrl && (
+                  <Link to={article.advanceUrl} className="rs-sec-link">
+                    Visual Release →
+                  </Link>
+                )}
+              </div>
             </div>
           </article>
         ))}

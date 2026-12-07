@@ -7,6 +7,97 @@
 
 export const ARTICLES = [
   {
+    id: 'beyond-memorization-core-physics',
+    slug: 'beyond-memorization-core-physics',
+    title: "Beyond Memorization: Breaking Chemistry's Generalization Wall with Core Physics",
+    subtitle: 'Zero-shot reaction-barrier ranking across unseen elements (Br, Si, Se) and 6,107 third-party coupled-cluster and DFT reactions directly from 2D connectivity.',
+    category: 'Research Note',
+    division: 'general',
+    divisionLabel: 'Core Physics & Reaction Surrogates',
+    date: 'December 2026',
+    year: '2026',
+    author: 'Abiotic Labs Research Team',
+    authorRole: 'Core Physics & Pathway Intelligence Group',
+    doi: 'AL-RN-2026.04',
+    readingTime: '10 min read',
+    pdfUrl: '/media/advance/beyond_memorization.pdf',
+    repoUrl: 'https://github.com/abioticlabs-ab/bench1',
+    advanceUrl: '/advance',
+    tags: ['Zero-Shot Transfer', 'Reaction Surrogates', 'Core Physics', 'SN2 & RDB7', 'Uncertainty Calibration'],
+    abstract: 'We tested a 2D reaction-barrier surrogate on 792 coupled-cluster SN2 reactions containing bromine, an element it never saw in training. It ranks those unseen bromine reactions better than the 1,569 fluorine and chlorine reactions it was trained on (Spearman ρ = 0.851 vs. 0.698), operating from 2D connectivity alone at 43.5 ms per reaction on a 4-core CPU (~1 ms on GPU). Across 6,107 reactions from five third-party public benchmarks (DF-LCCSD(T), CCSD(T)-F12, ωB97X-D3, and B3LYP-D3) and 27 cross-domain mechanistic probes, we report where core-physics representations transfer across elements and levels of theory — and where they fail outright.',
+    keySignals: [
+      'Zero-shot ranking on 792 unseen bromine DF-LCCSD(T) SN2 reactions reaches ρ = 0.851 (r = 0.824), outperforming trained F/Cl subsets (ρ = 0.698) directly from 2D connectivity.',
+      'Evaluated zero-shot across 6,107 third-party public reactions (SN2, E2, Grambow ωB97X-D3, RDB7 CCSD(T)-F12, and Cycloadd B3LYP-D3) with zero fine-tuning on any benchmark row.',
+      'Across 27 cross-domain mechanistic probes (CO2 catalysis, polymers/Si, pharma, biochemistry), thermodynamic ΔE MAE is 0.098 eV with 27/27 (100%) sign agreement; 12 nutritional probes reach 0.113 eV ΔE MAE.',
+      'Transparent failure boundaries: kinetic barriers collapse cleanly above 30 atoms (Cycloadd G_act), and upper-bound training paths introduce a +20 to +24 kcal/mol offset on relaxed E2/RDB7/Grambow saddle points.'
+    ],
+    sections: [
+      {
+        heading: '1. Scope & Physical Boundaries',
+        lead: 'Before getting to the benchmarks, we want to be clear about what the surrogate is and is not meant to do.',
+        paragraphs: [
+          'Most machine-learning models in chemistry work well until they meet a molecule that looks unlike their training data. Swap an element, move from medicinal chemistry to polymers, or test on a dataset computed at a different level of quantum theory, and activation barrier predictions tend to fall apart without warning.',
+          'Our surrogate is built for closed-shell, gas-phase-like elementary reactions between main-group elements: polar additions, substitutions, eliminations, pericyclic rearrangements, Lewis acid-base reactions, and catalytic shuttles. Reactions are evaluated directly from 2D connectivity, with no 3D conformers or transition-state geometry guesses. Training covers H, B, C, N, O, F, P, S, Cl, and we test extrapolation to Br, Si, and Se, which the model never saw.',
+          'It is not meant for transition metals or organometallics (Pd, Pt, Fe, Cu), open-shell radicals, excited states or photochemistry, explicit bulk solvent and entropic free energies (ΔG‡), or 3D stereoselectivity (R/S, E/Z). It also does not predict kinetic barriers reliably for molecules larger than about 30 atoms.'
+        ],
+        figure: {
+          src: '/media/advance/sn2_zero_shot_parity.webp',
+          alt: 'Zero-shot parity plot on 2,361 SN2 reactions showing unseen bromine in orange',
+          caption: 'Figure 1. Zero-shot parity on 2,361 DF-LCCSD(T) SN2 reactions (Rudorff & von Lilienfeld). Bromine (orange, N = 792) was completely excluded from training yet achieves ρ = 0.851 vs. 0.698 on trained F/Cl.'
+        }
+      },
+      {
+        heading: '2. How the Model Is Trained',
+        lead: 'Learning elementary bond-rearrangement physics inside a four-stage closed loop rather than scraping named templates.',
+        paragraphs: [
+          'Template-based reaction models generalize poorly because they treat chemistry as a lookup table of human-labeled patterns. Instead, we built a four-stage closed loop: (1) enumerate elementary bond-breaking and bond-forming steps across diverse molecular graphs; (2) evaluate candidate reactants, products, and transition states with AIMNet2 (ωB97M-D3) to supply reference ΔE and Ea labels; (3) train a compact neural ensemble that predicts barriers, thermodynamics, and per-reaction epistemic uncertainty σ in milliseconds; and (4) run a multi-step synthesis planner under strict anti-cheat checks, sending newly encountered intermediates and failures back to the quantum oracle.',
+          'The surrogate is trained on roughly 495,600 balanced elementary transitions. It has no notion of pharma, polymers, or carbon capture; all it sees are atoms, bonds, formal charges, periodic-table descriptors, and transition-state energies.'
+        ]
+      },
+      {
+        heading: '3. Zero-Shot Evaluation on 6,107 Public Reactions',
+        lead: 'Ranking transfers across unseen elements and across levels of quantum theory — with clear, documented absolute-error limits.',
+        paragraphs: [
+          'We evaluated the surrogate strictly zero-shot across five third-party public benchmarks: SN2 (N = 2,361, DF-LCCSD(T), MAE 11.02 kcal/mol, ρ = 0.729; unseen Br subset N = 792 reaches r = 0.824, ρ = 0.851), E2 (N = 1,264, ρ = 0.513; unseen Br N = 506 reaches ρ = 0.657), Grambow wb97xd3 (N = 2,000, ρ = 0.622), RDB7 CCSD(T)-F12 (N = 2,000, ρ = 0.621), and solvated B3LYP-D3 Cycloadd (N = 482, where thermodynamic Gr ranking holds past 40 atoms at ρ = 0.614 while kinetic G_act collapses above 30 atoms).',
+          'On strict internal AIMNet2 holdouts, unseen reaction vessels (N = 3,145) reach 0.164 eV ΔE MAE, 0.267 eV low-barrier MAE, and 96.0% Top-3 ranking accuracy. Unseen elements Br, Si, and Se (N = 9,315) reach 70.5% Top-1 and 92.1% Top-3 accuracy with uncertainty-error correlation r = 0.489; gating at Ea + 0.5σ cuts zero-shot false positives by 41% (from 3.68% to 2.17%).',
+          'We also release a 200-reaction out-of-distribution SMILES subset (100 unseen elements, 50 unseen vessels, 50 unseen planning trajectories), achieving ρ = 0.931 for Ea and ρ = 0.944 for ΔE against AIMNet2.'
+        ],
+        callout: {
+          title: 'Zero-Shot Element Transfer & Uncertainty Gating',
+          formula: 'SN2 Unseen Br (N = 792): ρ = 0.851 vs. Trained F/Cl: ρ = 0.698  |  Ea + 0.5σ cuts FP@2.5 by 41%',
+          details: 'Evaluated at 43.5 ms/rxn on a 4-core CPU (~1 ms on GPU) from 2D connectivity alone — no 3D conformers or downstream quantum single-point calls.'
+        },
+        figure: {
+          src: '/media/advance/ood200_parity.webp',
+          alt: 'Surrogate vs AIMNet2 parity on the 200-reaction out-of-distribution SMILES subset',
+          caption: 'Figure 2. Surrogate vs. AIMNet2 on the released 200-reaction out-of-distribution SMILES subset (Spearman ρ = 0.931 for Ea, ρ = 0.944 for ΔE; low-barrier MAE = 0.404 eV).'
+        }
+      },
+      {
+        heading: '4. Cross-Domain Mechanistic Probes & Textbook Laws',
+        lead: 'Zero-shot agreement across green chemistry, polymers, medicinal chemistry, biochemistry, and five textbook reactivity laws.',
+        paragraphs: [
+          'Across 27 targeted mechanistic probes spanning four industrial subfields never optimized for during training — Green Chemistry & CO2 (ΔE MAE 0.035 eV), Polymers & Zero-Shot Si (0.058 eV), Pharma / Medicinal Chemistry (0.073 eV), and Biochemistry P/S/Se (0.248 eV) — the overall ΔE MAE is 0.098 eV with 27/27 (100%) thermodynamic sign match. On 12 elementary nutritional reactions (simple sugars and amino acids), mean ΔE error is 0.113 eV, including 0.02 eV on ribose ring closure and 0.01 eV on cysteine.',
+          'The surrogate recovers five textbook reactivity laws zero-shot: the SN2 halogen leaving-group order (Br 0.036 < Cl 0.097 < F 0.307 eV, with Br unseen), Woodward-Hoffmann symmetry (allowed [4+2] Diels-Alder 2.00 eV vs. forbidden [2+2] 3.60 eV), H2O-shuttle catalysis on CO2 hydration (2.27 → 1.61 eV, ΔEa = -0.66 eV) and CO2 amine capture (2.45 → 1.99 eV), and barrierless BH3 + NH3 Lewis adduct formation (0.032 vs. 0.020 eV).'
+        ]
+      },
+      {
+        heading: '5. Reproducing the Results',
+        lead: 'Every probe definition, the 200-reaction OOD SMILES holdout, and verification scripts are open for independent reproduction.',
+        paragraphs: [
+          'The full benchmark suite, probe definitions, and evaluation scripts are published at https://github.com/abioticlabs-ab/bench1. Our four near-term engineering priorities follow directly from the documented failure modes: tightening saddle-point relaxation to close the +20–24 kcal/mol upper-bound offset, moving beyond the 30-atom kinetic ceiling with sparse graph architectures, improving heavier chalcogen coverage, and scaling multi-step catalytic pathway search on top of the surrogate.'
+        ]
+      }
+    ],
+    citations: [
+      'Rudorff, G. F. & von Lilienfeld, O. A. (2020). "Rapid and accurate predictions of activation energies for SN2 and E2 reactions". DF-LCCSD(T) benchmark dataset.',
+      'Grambow, C. A., Pattanaik, L., & Green, W. H. (2020). "Reactants, products, and transition states of elementary chemical reactions based on quantum chemistry". Scientific Data, 7, 137.',
+      'Spiekermann, K. A., Pattanaik, L., & Green, W. H. (2022). "High accuracy barrier heights, enthalpies, and rate coefficients for chemical reactions (RDB7)". Scientific Data, 9, 417.',
+      'Stuyver, T., Jorner, K., & Coley, C. W. (2023). "Reaction profiles for quantum chemistry-computed [3+2] cycloaddition reactions". Scientific Data, 10, 66.',
+      'Abiotic Labs (2026). "Beyond Memorization: Breaking Chemistry\'s Generalization Wall with Core Physics", AL-RN-2026.04. Benchmark repository: https://github.com/abioticlabs-ab/bench1.'
+    ]
+  },
+  {
     id: 'pioneering-forward-reaction-search',
     slug: 'pioneering-forward-reaction-search-abiotic-matter',
     title: 'Pioneering Forward Reaction Search: Why Retrosynthesis Fails for Abiotic Matter',

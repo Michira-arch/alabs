@@ -1,20 +1,27 @@
-import { Outlet, Link } from 'react-router-dom'
+import { Outlet, Link, useLocation } from 'react-router-dom'
 import './research.css'
 
 export default function ResearchLayout() {
+  const { pathname } = useLocation()
+  const isAdvance = pathname.startsWith('/advance')
+  const activeStyle = { borderBottom: '1px solid var(--ink, #1B1714)' }
+
   return (
     <div className="machine-site" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       {/* RESEARCH HEADER */}
       <header className="masthead" style={{ borderBottom: '2px solid var(--ink, #1B1714)' }}>
         <span className="mast-logo">
           <Link to="/" style={{ opacity: 0.5, marginRight: '1rem', textDecoration: 'none' }}>←</Link>
-          <Link to="/research" style={{ fontFamily: 'var(--serif, "Playfair Display", serif)', fontWeight: 700 }}>Abiotic Labs · Research</Link>
+          <Link to={isAdvance ? '/advance' : '/research'} style={{ fontFamily: 'var(--serif, "Playfair Display", serif)', fontWeight: 700 }}>
+            {isAdvance ? 'Abiotic Labs · Advances' : 'Abiotic Labs · Research'}
+          </Link>
         </span>
         <span className="mast-meta">Molecular Pathway Intelligence · Scientific Publications &amp; Dispatches</span>
         <nav className="mast-nav">
           <Link to="/">Home</Link>
+          <Link to="/advance" style={isAdvance ? activeStyle : undefined}>Advances</Link>
+          <Link to="/research" style={!isAdvance ? activeStyle : undefined}>Publications</Link>
           <Link to="/nutrition">Abiotic Nutrition</Link>
-          <Link to="/research" style={{ borderBottom: '1px solid var(--ink, #1B1714)' }}>Publications</Link>
           <Link to="/nutrition/contact">Contact</Link>
         </nav>
       </header>
@@ -48,6 +55,7 @@ export default function ResearchLayout() {
             <h4>Navigation</h4>
             <ul>
               <li><Link to="/">← Abiotic Labs</Link></li>
+              <li><Link to="/advance">Advances</Link></li>
               <li><Link to="/research">All Publications</Link></li>
               <li><Link to="/nutrition/technology">Technology</Link></li>
               <li><Link to="/nutrition/about">About the Team</Link></li>

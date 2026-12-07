@@ -26,6 +26,7 @@ import Contact from './machine/pages/Contact'
 import ResearchLayout from './research/ResearchLayout'
 import ResearchIndex from './research/ResearchIndex'
 import ArticleView from './research/ArticleView'
+import AdvancePage from './advance/AdvancePage'
 
 /* AbioCore (platform) */
 import PlatformLayout from './platform/PlatformLayout'
@@ -87,6 +88,12 @@ export default function App() {
         <Route path="/publications" element={<ResearchLayout />}>
           <Route index element={<ResearchIndex />} />
           <Route path=":slug" element={<ArticleView />} />
+        </Route>
+        <Route path="/advance" element={<ResearchLayout />}>
+          <Route index element={<AdvancePage />} />
+        </Route>
+        <Route path="/advances" element={<ResearchLayout />}>
+          <Route index element={<AdvancePage />} />
         </Route>
 
         {/* Abiotic Nutrition sub-domain (formerly Machine startup website) */}

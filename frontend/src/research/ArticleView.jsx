@@ -109,6 +109,26 @@ export default function ArticleView() {
             <span>{article.readingTime}</span>
           </div>
         </div>
+
+        {(article.pdfUrl || article.repoUrl || article.advanceUrl) && (
+          <div className="art-resource-bar">
+            {article.pdfUrl && (
+              <a href={article.pdfUrl} target="_blank" rel="noopener noreferrer" className="art-res-btn art-res-btn-primary">
+                Download Full Paper (PDF) ↗
+              </a>
+            )}
+            {article.repoUrl && (
+              <a href={article.repoUrl} target="_blank" rel="noopener noreferrer" className="art-res-btn">
+                Reproduce on GitHub ↗
+              </a>
+            )}
+            {article.advanceUrl && (
+              <Link to={article.advanceUrl} className="art-res-btn">
+                View Advancement Showcase →
+              </Link>
+            )}
+          </div>
+        )}
       </header>
 
       {/* ABSTRACT */}
@@ -148,6 +168,13 @@ export default function ArticleView() {
                 <div className="art-callout-formula">{sec.callout.formula}</div>
                 <div className="art-callout-details">{sec.callout.details}</div>
               </div>
+            )}
+
+            {sec.figure && (
+              <figure className="art-figure">
+                <img src={sec.figure.src} alt={sec.figure.alt} loading="lazy" />
+                {sec.figure.caption && <figcaption>{sec.figure.caption}</figcaption>}
+              </figure>
             )}
           </section>
         ))}
