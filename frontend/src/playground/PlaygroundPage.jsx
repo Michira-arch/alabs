@@ -7,10 +7,10 @@ import './playground.css'
 /* The Modal endpoint serving the pathway engine (public, rate-limited, CORS-enabled).
    Override per environment with VITE_PLAYGROUND_API. */
 const API_BASE =
-  import.meta.env.VITE_PLAYGROUND_API || 'https://ab-lab--abiotic-harness-api.us-east.modal.run'
+  (import.meta.env.VITE_PLAYGROUND_API || 'https://ab-lab--abiotic-harness-api.us-east.modal.run').replace(/\/+$/, '')
 
-const APP_SRC = `/playground-app/index.html?embed=1&api=${encodeURIComponent(API_BASE)}`
-const APP_FULL = `/playground-app/index.html?api=${encodeURIComponent(API_BASE)}`
+const APP_SRC = `${API_BASE}/?embed=1`
+const APP_FULL = `${API_BASE}/`
 
 const STEPS = [
   { n: '01', t: 'Name a molecule', d: 'Type a SMILES string or pick a preset. Plan mode returns a full ISO-10628 flowsheet in seconds.' },
@@ -72,13 +72,12 @@ export default function PlaygroundPage() {
             <a href={APP_FULL} target="_blank" rel="noopener noreferrer">Open full screen ↗</a>
           </div>
           <div className="pg-frame-wrap">
-            {!loaded && <div className="pg-loading"><span className="pg-pulse" />Loading playground…</div>}
+            {!loaded && <div className="pg-loading"><span className="pg-pulse" />Waking the engine (~30s on first visit)…</div>}
             <iframe
               className="pg-frame"
               title="Abiotic Labs Process Flowsheet Studio"
               src={APP_SRC}
               onLoad={() => setLoaded(true)}
-              loading="lazy"
               allow="clipboard-write"
             />
           </div>
