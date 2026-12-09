@@ -22,6 +22,7 @@ export default function MachineLayout() {
           <NavLink to="/nutrition/about">About</NavLink>
           <NavLink to="/nutrition/investors">Investors</NavLink>
           <NavLink to="/nutrition/contact">Contact</NavLink>
+          <Link to="/playground" style={{ color: '#1a6b4a', fontWeight: 500 }}>Playground →</Link>
           <Link to="/research" style={{ color: '#1a6b4a', fontWeight: 500 }}>Research Hub →</Link>
         </nav>
       </header>
@@ -44,6 +45,7 @@ export default function MachineLayout() {
               <li><Link to="/nutrition/research">Research</Link></li>
               <li><Link to="/nutrition/technology">Molecule Roadmap</Link></li>
               <li><Link to="/research">All Publications →</Link></li>
+              <li><Link to="/playground">Playground →</Link></li>
             </ul>
           </div>
           <div className="foot-col">

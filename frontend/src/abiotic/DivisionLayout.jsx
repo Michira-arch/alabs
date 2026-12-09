@@ -18,6 +18,7 @@ export default function DivisionLayout({ label, path, tagline, meta }) {
         <nav className="mast-nav">
           <NavLink to={path} end>Overview</NavLink>
           <NavLink to="/research">Research</NavLink>
+          <NavLink to="/playground">Playground</NavLink>
           <NavLink to="/nutrition">Nutrition Division</NavLink>
           <NavLink to="/nutrition/contact">Contact</NavLink>
           <Link to="/" style={{ color: '#1a6b4a', fontWeight: 500 }}>← All Divisions</Link>
@@ -40,6 +41,7 @@ export default function DivisionLayout({ label, path, tagline, meta }) {
             <ul>
               <li><Link to={path}>Overview &amp; Method</Link></li>
               <li><Link to="/research">Research Papers</Link></li>
+              <li><Link to="/playground">Try the Playground</Link></li>
               <li><Link to="/nutrition">Abiotic Nutrition</Link></li>
             </ul>
           </div>

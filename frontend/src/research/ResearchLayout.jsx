@@ -19,6 +19,7 @@ export default function ResearchLayout() {
         <span className="mast-meta">Molecular Pathway Intelligence · Scientific Publications &amp; Dispatches</span>
         <nav className="mast-nav">
           <Link to="/">Home</Link>
+          <Link to="/playground">Playground</Link>
           <Link to="/advance" style={isAdvance ? activeStyle : undefined}>Advances</Link>
           <Link to="/research" style={!isAdvance ? activeStyle : undefined}>Publications</Link>
           <Link to="/nutrition">Abiotic Nutrition</Link>
@@ -56,6 +57,7 @@ export default function ResearchLayout() {
             <ul>
               <li><Link to="/">← Abiotic Labs</Link></li>
               <li><Link to="/advance">Advances</Link></li>
+              <li><Link to="/playground">Playground</Link></li>
               <li><Link to="/research">All Publications</Link></li>
               <li><Link to="/nutrition/technology">Technology</Link></li>
               <li><Link to="/nutrition/about">About the Team</Link></li>

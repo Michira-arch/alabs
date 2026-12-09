@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>Abiotic Labs — Process Flowsheet Studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-6%204%2066%2084%22%3E%3Crect%20x%3D%22-6%22%20y%3D%224%22%20width%3D%2266%22%20height%3D%2284%22%20rx%3D%2212%22%20fill%3D%22%230e0e0c%22%2F%3E%3Cline%20x1%3D%2226%22%20y1%3D%2213%22%20x2%3D%224%22%20y2%3D%2279%22%20stroke%3D%22%235dd4a0%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2229%22%20y1%3D%2213%22%20x2%3D%227%22%20y2%3D%2279%22%20stroke%3D%22%230e0e0c%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.7%22%2F%3E%3Cline%20x1%3D%2228%22%20y1%3D%2213%22%20x2%3D%2250%22%20y2%3D%2279%22%20stroke%3D%22%235dd4a0%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2225%22%20y1%3D%2213%22%20x2%3D%2247%22%20y2%3D%2279%22%20stroke%3D%22%230e0e0c%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.7%22%2F%3E%3Cline%20x1%3D%2212%22%20y1%3D%2251%22%20x2%3D%2242%22%20y2%3D%2251%22%20stroke%3D%22%238fd4b4%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2227%22%20y1%3D%2219%22%20x2%3D%2227%22%20y2%3D%2237%22%20stroke%3D%22%238fd4b4%22%20stroke-width%3D%221.8%22%20stroke-dasharray%3D%222.5%202.8%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.75%22%2F%3E%3Cline%20x1%3D%2225%22%20y1%3D%2241%22%20x2%3D%2214%22%20y2%3D%2250%22%20stroke%3D%22%238fd4b4%22%20stroke-width%3D%221.6%22%20stroke-dasharray%3D%222%202.8%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.6%22%2F%3E%3Cline%20x1%3D%2229%22%20y1%3D%2241%22%20x2%3D%2240%22%20y2%3D%2250%22%20stroke%3D%22%238fd4b4%22%20stroke-width%3D%221.6%22%20stroke-dasharray%3D%222%202.8%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.6%22%2F%3E%3Ccircle%20cx%3D%2227%22%20cy%3D%2212%22%20r%3D%225.5%22%20fill%3D%22%235dd4a0%22%2F%3E%3Ccircle%20cx%3D%2227%22%20cy%3D%2212%22%20r%3D%222.2%22%20fill%3D%22%230e0e0c%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2251%22%20r%3D%224.2%22%20fill%3D%22%230e0e0c%22%20stroke%3D%22%238fd4b4%22%20stroke-width%3D%221.8%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2251%22%20r%3D%221.6%22%20fill%3D%22%238fd4b4%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2251%22%20r%3D%224.8%22%20fill%3D%22%235dd4a0%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2251%22%20r%3D%221.9%22%20fill%3D%22%230e0e0c%22%2F%3E%3Ccircle%20cx%3D%223%22%20cy%3D%2279%22%20r%3D%224%22%20fill%3D%22%230e0e0c%22%20stroke%3D%22%235dd4a0%22%20stroke-width%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%2251%22%20cy%3D%2279%22%20r%3D%224%22%20fill%3D%22%230e0e0c%22%20stroke%3D%22%235dd4a0%22%20stroke-width%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%2227%22%20cy%3D%2241%22%20r%3D%224.5%22%20fill%3D%22%238fd4b4%22%2F%3E%3Ccircle%20cx%3D%2227%22%20cy%3D%2241%22%20r%3D%221.8%22%20fill%3D%22%230e0e0c%22%2F%3E%3C%2Fsvg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>if (new URLSearchParams(location.search).has("embed")) document.documentElement.classList.add("embed");</script>
+  <script src="pfd_renderer.js"></script>
+  <style>
+    :root {
+      --bg: #0a0c0f; --panel: rgba(255,255,255,0.028); --panel-2: rgba(255,255,255,0.045); --border: rgba(255,255,255,0.08);
+      --text: #e9eef3; --muted: #8592a3; --accent: #34d399; --accent-dim: rgba(52,211,153,0.12);
+      --amber: #fbbf24; --amber-dim: rgba(251,191,36,0.12); --danger: #f87171;
+      --danger-dim: rgba(248,113,113,0.12); --cyan: #7dd3fc;
+      --font-display: 'Fraunces', Georgia, serif;
+      --ease: cubic-bezier(.2,.8,.2,1);
+    }
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); font-family: 'IBM Plex Sans', system-ui, sans-serif; line-height: 1.5;
+      background:
+        radial-gradient(900px 500px at 12% -10%, rgba(52,211,153,0.09), transparent 60%),
+        radial-gradient(700px 500px at 100% 0%, rgba(125,211,252,0.06), transparent 55%),
+        var(--bg);
+      background-attachment: fixed; min-height: 100vh;
+    }
+    ::selection { background: rgba(52,211,153,0.3); }
+    ::-webkit-scrollbar { width: 8px; height: 8px; } ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 8px; }
+    code, pre, textarea, .mono { font-family: 'JetBrains Mono', monospace; }
+    code { background: rgba(255,255,255,0.06); padding: 1px 5px; border-radius: 4px; font-size: 0.92em; }
+    .hidden { display: none !important; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @keyframes slidein { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+    @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(52,211,153,0.55); } 50% { box-shadow: 0 0 0 7px rgba(52,211,153,0); } }
+    @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+    @keyframes blink { 50% { opacity: 0.2; } }
+
+    header {
+      position: sticky; top: 0; z-index: 20; padding: 12px 28px;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
+      background: rgba(10,12,15,0.72); backdrop-filter: blur(14px) saturate(1.4);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); transition: background .3s; }
+    body.agent-live .brand-dot { animation: pulse 1.3s infinite; }
+    .brand h1 { font-family: var(--font-display); font-size: 18px; margin: 0; font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; }
+    .brand span { font-size: 10.5px; color: var(--muted); letter-spacing: 0.02em; }
+    .nav-seg { position: relative; display: flex; background: var(--panel-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
+    .nav-btn {
+      background: transparent; color: var(--muted); border: none; padding: 7px 18px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 500; cursor: pointer; font-family: inherit; transition: color .25s, background .25s;
+    }
+    .nav-btn:hover { color: var(--text); }
+    .nav-btn.active { background: var(--text); color: #0a0c0f; font-weight: 600; }
+    .header-links { display: flex; gap: 6px; font-size: 11.5px; justify-content: flex-end; }
+    .header-links a { color: var(--muted); text-decoration: none; padding: 5px 10px; border-radius: 999px; transition: .2s; }
+    .header-links a:hover { color: var(--text); background: var(--panel-2); }
+    main { max-width: 1480px; margin: 0 auto; padding: 28px 28px 72px; }
+    .view { display: none; }
+    .view.active { display: block; animation: rise .5s var(--ease); }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 18px; }
+    .eyebrow { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; font-weight: 600; }
+    .card h2 { font-family: var(--font-display); font-size: 24px; margin: 0 0 14px; font-weight: 500; letter-spacing: -0.01em; }
+    .sub-h { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin: 18px 0 8px; font-weight: 600; }
+    .search-bar { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
+    .search-bar input { flex: 1; min-width: 240px; font-size: 15px; padding: 12px 16px; }
+    input[type="text"], input[type="password"], input[type="number"], select, textarea {
+      width: 100%; background: rgba(0,0,0,0.28); border: 1px solid var(--border); color: var(--text);
+      padding: 9px 12px; border-radius: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; transition: border-color .2s, box-shadow .2s;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: rgba(52,211,153,0.6); box-shadow: 0 0 0 3px rgba(52,211,153,0.12); }
+    .btn {
+      background: var(--accent); color: #04130d; border: none; padding: 10px 18px;
+      border-radius: 10px; font-weight: 600; font-size: 13px; cursor: pointer; font-family: inherit; white-space: nowrap;
+      transition: transform .15s var(--ease), box-shadow .2s, filter .2s;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 22px -6px rgba(52,211,153,0.55); filter: brightness(1.06); }
+    .btn:active:not(:disabled) { transform: none; }
+    .btn:disabled { opacity: 0.5; cursor: wait; background-image: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); background-size: 200% 100%; animation: shimmer 1.2s infinite linear; }
+    .btn-danger { background: var(--danger); color: #1a0505; }
+    .btn-ghost {
+      background: transparent; color: var(--muted); border: 1px solid var(--border);
+      padding: 6px 11px; border-radius: 8px; font-size: 12px; cursor: pointer; font-family: inherit; transition: .2s;
+    }
+    .btn-ghost:hover { border-color: rgba(52,211,153,0.5); color: var(--accent); background: var(--accent-dim); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; align-items: center; }
+    .chip {
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; cursor: pointer; font-family: inherit; transition: .2s;
+    }
+    .chip:hover { border-color: rgba(52,211,153,0.5); color: var(--accent); background: var(--accent-dim); transform: translateY(-1px); }
+    .constraints-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
+    }
+    .drawer { margin-top: 14px; padding: 18px; background: rgba(0,0,0,0.22); border: 1px solid var(--border); border-radius: 12px; animation: rise .3s var(--ease); }
+    .drawer-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 22px; }
+    @media (max-width: 1000px) { .drawer-grid, .builder-grid { grid-template-columns: 1fr !important; } header { grid-template-columns: 1fr; justify-items: center; } .header-links { justify-content: center; } }
+    .feed-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 6px; margin-top: 8px; }
+    .feed-pill {
+      display: flex; justify-content: space-between; align-items: center; padding: 7px 9px; border-radius: 9px;
+      border: 1px solid var(--border); background: transparent; font-size: 11.5px; cursor: pointer; transition: .2s; opacity: .55;
+    }
+    .feed-pill:hover { opacity: 1; }
+    .feed-pill.active { border-color: rgba(52,211,153,0.45); background: var(--accent-dim); opacity: 1; }
+    .feed-pill .star { color: var(--muted); font-size: 13px; padding: 0 3px; }
+    .feed-pill .star.req { color: var(--amber); }
+    .pfd-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .pfd-stage { border: 1px solid var(--border); border-radius: 12px; overflow: auto; min-height: 320px; background: #fff; transition: background .3s; }
+    .pfd-stage.dark-bg {
+      background-color: #080a0d;
+      background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px); background-size: 22px 22px;
+    }
+    
+    .inspector { margin-top: 10px; padding: 10px 14px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; font-size: 12.5px; animation: rise .3s var(--ease); }
+    .metric-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .metric { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px; animation: rise .45s var(--ease) backwards; }
+    .metric:nth-child(2) { animation-delay: .05s; } .metric:nth-child(3) { animation-delay: .1s; } .metric:nth-child(4) { animation-delay: .15s; } .metric:nth-child(5) { animation-delay: .2s; }
+    .metric .k { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+    .metric .v { font-size: 17px; font-weight: 600; font-family: 'JetBrains Mono', monospace; margin-top: 2px; }
+    .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 500; font-family: 'JetBrains Mono', monospace; }
+    .b-ok { background: var(--accent-dim); color: var(--accent); }
+    .b-warn { background: var(--amber-dim); color: var(--amber); }
+    .b-err { background: var(--danger-dim); color: var(--danger); }
+    .b-info { background: rgba(125,211,252,0.1); color: var(--cyan); }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tbody tr { transition: background .2s; } tbody tr:hover { background: rgba(255,255,255,0.025); }
+    th { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
+    .mol-img { height: 46px; background: #fff; border-radius: 6px; padding: 2px; vertical-align: middle; }
+    .builder-grid { display: grid; grid-template-columns: 400px 1fr; gap: 20px; align-items: start; }
+    .builder-grid > div:first-child { position: sticky; top: 76px; max-height: calc(100vh - 92px); overflow-y: auto; padding-right: 2px; }
+    .deck-btn {
+      width: 100%; text-align: left; background: transparent; border: 1px solid var(--border); color: var(--text);
+      padding: 9px 12px; border-radius: 10px; margin-bottom: 6px; cursor: pointer; font-size: 12px; font-family: inherit;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; transition: .2s;
+    }
+    .deck-btn:hover { border-color: rgba(52,211,153,0.5); background: var(--accent-dim); transform: translateX(2px); }
+    .deck-btn.target-hit { border-color: rgba(52,211,153,0.6); background: rgba(52,211,153,0.16); }
+    .byok-panel {
+      border: 1px solid var(--border); background: linear-gradient(160deg, rgba(125,211,252,0.07), rgba(52,211,153,0.04));
+      border-radius: 14px; padding: 16px; margin-bottom: 18px;
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    label { display: block; font-size: 11px; color: var(--muted); margin: 10px 0 4px; letter-spacing: 0.02em; }
+
+    /* ---- Agent console: the thing worth watching ---- */
+    .agent-console { position: relative; border: 1px solid var(--border); border-radius: 14px; background: rgba(0,0,0,0.35); margin-bottom: 16px; overflow: hidden; }
+    .agent-console::before { content:""; position:absolute; left:0; right:0; top:0; height:2px; background: linear-gradient(90deg, transparent, var(--accent), var(--cyan), transparent); background-size: 200% 100%; opacity: 0; transition: opacity .4s; }
+    body.agent-live .agent-console::before { opacity: 1; animation: shimmer 2s infinite linear; }
+    .console-head { display:flex; justify-content: space-between; align-items:center; padding: 10px 16px; border-bottom: 1px solid var(--border); }
+    .console-head .sub-h { margin: 0; }
+    .stream-log { max-height: 260px; overflow-y: auto; padding: 8px 16px 12px; font-size: 12px; scroll-behavior: smooth; }
+    .log-entry { display: grid; grid-template-columns: 62px 1fr; gap: 10px; padding: 7px 0; animation: slidein .35s var(--ease); }
+    .log-entry .who { font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--cyan); padding-top: 2px; }
+    .log-entry.k-done .who, .log-entry.k-done { color: var(--accent); }
+    .log-entry.k-error .who { color: var(--danger); } .log-entry.k-recover .who { color: var(--amber); }
+    .log-entry.k-system .who { color: var(--muted); }
+    .log-entry .msg { color: var(--text); line-height: 1.55; }
+    .log-entry .msg code { color: var(--accent); }
+    .thinking { display:flex; gap:10px; padding: 7px 0; color: var(--muted); font-size: 11.5px; }
+    .thinking i { font-style: normal; animation: blink 1s infinite; }
+    .empty-stage { padding: 56px 24px; color: var(--muted); font-size: 13.5px; text-align: center; width: 100%; }
+    .empty-stage::before { content: "◇"; display: block; font-size: 28px; color: rgba(52,211,153,0.5); margin-bottom: 10px; }
+
+    /* ---- Legibility pass: boundaries + affordances ---- */
+    :root { --border: rgba(255,255,255,0.14); --border-strong: rgba(255,255,255,0.26); --text-dim: #c2ccd8; --surface: #11151a; --surface-2: #181d24; }
+    .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+    .brand { gap: 16px; }
+    .brand-logo { margin: 0; line-height: 0; }
+    .logo { height: 30px; width: auto; display: block; overflow: visible; }
+    .brand-meta { display:flex; align-items:center; gap:8px; padding-left:16px; border-left:1px solid var(--border); }
+    .brand-meta .brand-dot { flex:none; }
+    .brand-meta span.mono { font-size: 10.5px; color: var(--muted); }
+    header { border-bottom-color: var(--border-strong); }
+    .card { background: var(--surface); border-color: var(--border); box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 12px 32px -18px rgba(0,0,0,.8); }
+    .card h2 { padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .pfd-toolbar h2 { border-bottom: none; padding-bottom: 0; }
+    .byok-panel, .agent-console { border-color: var(--border-strong); background: var(--surface-2); }
+    .console-head { background: rgba(255,255,255,0.03); border-bottom-color: var(--border-strong); }
+    .drawer { background: var(--surface-2); border-color: var(--border-strong); }
+    .sub-h { color: var(--text-dim); padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .console-head .sub-h { border: none; padding: 0; }
+    .constraints-bar { border-top-color: var(--border-strong); }
+    th, td { border-bottom-color: var(--border); }
+    th { color: var(--text-dim); background: rgba(255,255,255,0.03); }
+    .metric { background: rgba(255,255,255,0.025); border: none; border-left: 2px solid var(--border-strong); border-radius: 4px 12px 12px 4px; }
+    .inspector { border-color: var(--border-strong); }
+    .pfd-stage { border-color: var(--border-strong); }
+
+    input[type="text"], input[type="password"], input[type="number"], select, textarea { background: #07090c; border-color: var(--border-strong); }
+    input:hover, select:hover, textarea:hover { border-color: rgba(255,255,255,0.4); }
+    select { cursor: pointer; }
+    ::placeholder { color: #5f6b7a; }
+
+    /* Everything clickable: visible edge, brighter text, pointer, focus ring */
+    .btn-ghost, .chip, .deck-btn, .feed-pill, .nav-btn, .regime-btn, .btn { cursor: pointer; }
+    .btn-ghost { color: var(--text-dim); border-color: var(--border-strong); background: rgba(255,255,255,0.04); }
+    .chip { color: var(--text-dim); border-color: var(--border-strong); background: rgba(255,255,255,0.04); }
+    .btn-ghost:hover, .chip:hover { color: #04130d; background: var(--accent); border-color: var(--accent); transform: translateY(-1px); }
+    .deck-btn { border-color: var(--border-strong); background: rgba(255,255,255,0.04); position: relative; padding-right: 30px; }
+    .deck-btn::after { content: "›"; position: absolute; right: 12px; top: 50%; transform: translateY(-52%); color: var(--muted); font-size: 16px; transition: .2s; }
+    .deck-btn:hover::after { color: var(--accent); right: 9px; }
+    .deck-btn .badge { margin-right: 2px; }
+    .nav-seg { border-color: var(--border-strong); }
+    .nav-btn { color: var(--text-dim); }
+    .nav-btn:not(.active):hover { background: rgba(255,255,255,0.08); }
+    .header-links a { color: var(--text-dim); border: 1px solid var(--border-strong); }
+    .header-links a::after { content: " ↗"; color: var(--muted); }
+    .header-links a:hover { color: var(--accent); border-color: var(--accent); }
+    /* feedstock toggles read as checkboxes */
+    .feed-pill { opacity: 1; border-color: var(--border-strong); background: rgba(255,255,255,0.03); justify-content: flex-start; gap: 8px; color: var(--muted); }
+    .feed-pill::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 4px; border: 1.5px solid var(--muted); transition: .2s; }
+    .feed-pill > div { flex: 1; }
+    .feed-pill.active { color: var(--text); }
+    .feed-pill.active::before { background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.3l2.2 2.2 4.8-5' fill='none' stroke='%2304130d' stroke-width='1.8'/%3E%3C/svg%3E") center/contain no-repeat; border-color: var(--accent); }
+    .feed-pill .star { font-size: 15px; border-radius: 6px; } .feed-pill .star:hover { background: var(--amber-dim); color: var(--amber); }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    summary { cursor: pointer; } summary:hover { color: var(--accent); }
+    .log-entry { border-bottom: 1px solid rgba(255,255,255,0.05); }
+    @media (max-width: 1000px) { .brand-meta { border-left: none; padding-left: 0; } }
+
+    /* ---- Build & Watch: chat sidebar + live flowsheet ---- */
+    html { scrollbar-gutter: stable; }
+    .pfd-stage { display: flex; overflow: auto; min-height: 0; contain: layout paint; }
+    .stage-studio { height: clamp(380px, 56vh, 680px); }
+    .stage-builder { height: clamp(440px, calc(100vh - 330px), 900px); }
+    .kpi-slot { min-height: 66px; } .kpi-slot .metric-strip { margin-bottom: 14px; }
+    .metric { animation: none; }
+    .tool-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .seg { display: inline-flex; } .seg .btn-ghost { border-radius: 0; margin-left: -1px; } .seg .btn-ghost:first-child { border-radius: 8px 0 0 8px; margin: 0; } .seg .btn-ghost:last-child { border-radius: 0 8px 8px 0; }
+    .zoom-lbl { min-width: 52px; }
+    .orient-ico { display: inline-block; transition: transform .3s var(--ease); }
+    body.vertical .orient-ico { transform: rotate(90deg); }
+    .ws-title { display: flex; align-items: center; gap: 12px; }
+    .ws-card { margin-bottom: 0; }
+
+    .builder-grid { display: grid; grid-template-columns: 410px minmax(0,1fr); gap: 20px; align-items: start; transition: grid-template-columns .4s var(--ease), gap .4s var(--ease); }
+    .builder-grid.chat-collapsed { grid-template-columns: 0 minmax(0,1fr); gap: 0; }
+    .chat { position: sticky; top: 76px; height: calc(100vh - 100px); min-width: 0; overflow: hidden; border: 1px solid var(--border-strong); border-radius: 16px; background: var(--surface); box-shadow: 0 12px 32px -18px rgba(0,0,0,.8); transition: opacity .25s, visibility .25s, border-color .25s; }
+    .chat-collapsed .chat { opacity: 0; visibility: hidden; border-color: transparent; pointer-events: none; }
+    .chat-inner { width: 410px; height: 100%; display: flex; flex-direction: column; }
+    .chat-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+    .chat-title { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 17px; font-weight: 500; }
+    .chat-glyph { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); transition: background .3s; }
+    body.agent-live .chat-glyph { background: var(--accent); animation: pulse 1.3s infinite; }
+    .chat-tools { display: flex; align-items: center; gap: 4px; }
+    .icon-btn { width: 30px; height: 30px; display: grid; place-items: center; background: transparent; border: 1px solid transparent; border-radius: 8px; color: var(--text-dim); font-size: 15px; cursor: pointer; transition: .2s; }
+    .icon-btn:hover { border-color: var(--border-strong); background: rgba(255,255,255,0.06); color: var(--accent); }
+    .switch { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; margin: 0 4px 0 0; font-size: 11.5px; color: var(--text-dim); }
+    .switch input { position: absolute; opacity: 0; pointer-events: none; }
+    .switch .track { position: relative; width: 28px; height: 16px; border-radius: 999px; background: rgba(255,255,255,0.14); transition: background .2s; }
+    .switch .track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: transform .2s var(--ease); }
+    .switch input:checked + .track { background: var(--accent); } .switch input:checked + .track::after { transform: translateX(12px); background: #04130d; }
+    .switch input:focus-visible + .track { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .chat-setup { padding: 4px 14px 14px; border-bottom: 1px solid var(--border); background: rgba(125,211,252,0.04); }
+    .chat-log { flex: 1; min-height: 120px; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth; overflow-anchor: none; }
+    .chat-empty { margin: auto; text-align: center; color: var(--muted); font-size: 12.5px; max-width: 260px; }
+    .chat-empty-mark { font-size: 26px; color: rgba(52,211,153,.5); margin-bottom: 6px; }
+    .msg-user { align-self: flex-end; max-width: 92%; background: var(--accent-dim); border: 1px solid rgba(52,211,153,.35); border-radius: 14px 14px 4px 14px; padding: 8px 12px; font-size: 12.5px; animation: rise .3s var(--ease); }
+    .msg-user .mono { color: var(--accent); font-size: 12px; } .msg-user .instr { margin-top: 4px; color: var(--text-dim); }
+    .step { border-left: 2px solid var(--border-strong); padding-left: 12px; animation: slidein .35s var(--ease); }
+    .step > summary { list-style: none; display: flex; align-items: baseline; gap: 10px; cursor: pointer; padding: 3px 0; font-size: 12.5px; color: var(--text); }
+    .step > summary::-webkit-details-marker { display: none; }
+    .step > summary::after { content: "▾"; margin-left: auto; color: var(--muted); font-size: 11px; transition: transform .2s; }
+    .step:not([open]) > summary::after { transform: rotate(-90deg); }
+    .step.no-thought > summary { cursor: default; } .step.no-thought > summary::after { display: none; }
+    .step-n { font: 600 10.5px 'JetBrains Mono', monospace; color: var(--cyan); min-width: 18px; }
+    .step-act { font-weight: 500; }
+    .step.k-bad { border-left-color: var(--amber); } .step.k-bad .step-n { color: var(--amber); }
+    .step-thought { margin: 2px 0 6px; font-size: 12px; line-height: 1.55; color: var(--text-dim); }
+    .msg-note { font-size: 11.5px; color: var(--muted); padding-left: 14px; animation: slidein .35s var(--ease); }
+    .msg-note.k-error { color: var(--danger); } .msg-note.k-recover { color: var(--amber); }
+    .msg-result { border: 1px solid rgba(52,211,153,.5); background: var(--accent-dim); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; color: var(--accent); font-weight: 600; animation: rise .4s var(--ease); }
+    .msg-result::before { content: "✓ "; }
+    .chat-log .thinking { padding-left: 14px; }
+
+    .manual { border-top: 1px solid var(--border-strong); background: var(--surface-2); }
+    .manual > summary { list-style: none; display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--text-dim); }
+    .manual > summary::-webkit-details-marker { display: none; }
+    .manual > summary > span:first-child::before { content: "▸"; display: inline-block; margin-right: 8px; color: var(--muted); transition: transform .2s; }
+    .manual[open] > summary > span:first-child::before { transform: rotate(90deg); }
+    .manual-body { max-height: 40vh; overflow-y: auto; padding: 0 14px 14px; }
+    .manual-bar { display: flex; gap: 6px; flex-wrap: wrap; }
+    .composer { border-top: 1px solid var(--border-strong); padding: 12px 14px 14px; background: var(--surface); }
+    .composer-row { display: flex; align-items: center; gap: 10px; } .composer-row label { margin: 0; flex: none; }
+    .target-preview { font-size: 10.5px; color: var(--accent); margin: 4px 0 8px; min-height: 14px; }
+    .composer textarea { min-height: 54px; resize: vertical; font-family: 'IBM Plex Sans', sans-serif; font-size: 12.5px; }
+    .composer-actions { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+    @media (max-width: 1000px) {
+      .builder-grid, .builder-grid.chat-collapsed { grid-template-columns: 1fr; }
+      .chat { position: relative; top: 0; height: 80vh; } .chat-inner { width: 100%; }
+      .builder-grid.chat-collapsed .chat { display: none; }
+    }
+
+    /* ---- Embedded in the public website (/playground): site chrome supplies logo + links ---- */
+    .embed .brand-logo, .embed .header-links { display: none; }
+    .embed .brand-meta { border-left: none; padding-left: 0; }
+    .embed header { padding-top: 10px; padding-bottom: 10px; }
+    .embed main { padding-top: 20px; }
+    .embed .chat { top: 70px; height: calc(100vh - 88px); }
+    .embed .builder-grid { align-items: start; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1 class="brand-logo"><svg class="logo" viewBox="-2 5 485 80" role="img" aria-label="Abiotic Labs" xmlns="http://www.w3.org/2000/svg" fill="none">
+<line x1="26" y1="13" x2="4" y2="79" stroke="#5dd4a0" stroke-width="4.5" stroke-linecap="round"/>
+<line x1="29" y1="13" x2="7" y2="79" stroke="#0e0e0c" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+<line x1="28" y1="13" x2="50" y2="79" stroke="#5dd4a0" stroke-width="4.5" stroke-linecap="round"/>
+<line x1="25" y1="13" x2="47" y2="79" stroke="#0e0e0c" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+<line x1="12" y1="51" x2="42" y2="51" stroke="#8fd4b4" stroke-width="3" stroke-linecap="round"/>
+<line x1="27" y1="19" x2="27" y2="37" stroke="#8fd4b4" stroke-width="1.8" stroke-dasharray="2.5 2.8" stroke-linecap="round" opacity="0.75"/>
+<line x1="25" y1="41" x2="14" y2="50" stroke="#8fd4b4" stroke-width="1.6" stroke-dasharray="2 2.8" stroke-linecap="round" opacity="0.6"/>
+<line x1="29" y1="41" x2="40" y2="50" stroke="#8fd4b4" stroke-width="1.6" stroke-dasharray="2 2.8" stroke-linecap="round" opacity="0.6"/>
+<circle cx="27" cy="12" r="5.5" fill="#5dd4a0"/><circle cx="27" cy="12" r="2.2" fill="#0e0e0c"/>
+<circle cx="12" cy="51" r="4.2" fill="#0e0e0c" stroke="#8fd4b4" stroke-width="1.8"/><circle cx="12" cy="51" r="1.6" fill="#8fd4b4"/>
+<circle cx="42" cy="51" r="4.8" fill="#5dd4a0"/><circle cx="42" cy="51" r="1.9" fill="#0e0e0c"/>
+<circle cx="3" cy="79" r="4" fill="#0e0e0c" stroke="#5dd4a0" stroke-width="1.6"/>
+<circle cx="51" cy="79" r="4" fill="#0e0e0c" stroke="#5dd4a0" stroke-width="1.6"/>
+<circle cx="27" cy="41" r="4.5" fill="#8fd4b4"/><circle cx="27" cy="41" r="1.8" fill="#0e0e0c"/><text x="60" y="78" font-family="'Syne', sans-serif" font-weight="700" font-size="68" letter-spacing="-3" fill="#f0efea">biotic<tspan fill="#5dd4a0">Labs</tspan></text>
+</svg><span class="sr-only">Abiotic Labs</span></h1>
+      <div class="brand-meta"><span class="brand-dot"></span><span id="health-status" class="mono">Waking the engine — the first request can take ~30 s while the models load…</span></div>
+    </div>
+    <div class="nav-seg">
+      <button class="nav-btn active" onclick="switchTab('studio')">Plan</button>
+      <button class="nav-btn" onclick="switchTab('builder')">Build &amp; Watch</button>
+      <button class="nav-btn" onclick="switchTab('probe')">Probe</button>
+    </div>
+    <div class="header-links">
+      <a id="lnk-docs" href="/docs" target="_blank" rel="noopener">OpenAPI</a>
+      <a id="lnk-devices" href="/api/v1/devices" target="_blank" rel="noopener">Devices</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: AUTO-PLAN & CONSTRAINTS -->
+    <section id="view-studio" class="view active">
+      <div class="card">
+        <p class="eyebrow">PATHFINDER V3 · ISO-10628 PROCESS SYNTHESIS</p>
+        <h2>Plan a Synthesis Flowsheet</h2>
+        <div class="search-bar">
+          <input id="s-target" type="text" value="COC(=O)OC" placeholder="Enter target SMILES (e.g. COC(=O)OC, N#CCN, CCO, C1=CCCCC1)..." />
+          <button id="btn-suggest" class="btn" onclick="runSuggest()">Plan Flowsheet</button>
+        </div>
+        <div class="chips">
+          <span style="font-size:12px;color:var(--muted);">Try:</span>
+          <button class="chip" onclick="quickPlan('COC(=O)OC')">Dimethyl carbonate</button>
+          <button class="chip" onclick="quickPlan('N#CCN')">Aminoacetonitrile</button>
+          <button class="chip" onclick="quickPlan('CCO')">Ethanol</button>
+          <button class="chip" onclick="quickPlan('C1=CCCCC1')">Cyclohexene</button>
+          <button class="chip" onclick="quickPlan('O=CO')">Formic acid</button>
+          <button class="chip" onclick="quickPlan('CS')">Methanethiol</button>
+        </div>
+
+        <div class="constraints-bar">
+          <div id="active-c-pills" class="chips" style="margin:0;"></div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-ghost" onclick="toggleDrawer()">Configure Feedstocks &amp; Constraints &#9662;</button>
+            <button class="btn-ghost" onclick="resetConstraints()">Reset</button>
+          </div>
+        </div>
+
+        <div id="constraints-drawer" class="drawer hidden">
+          <div class="drawer-grid">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+                <strong style="font-size:13px;">Feedstock Supply <span style="color:var(--muted);font-weight:400;">(click to toggle · &#9733; to require)</span></strong>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn-ghost" onclick="feedPreset('all')">All</button>
+                  <button class="btn-ghost" onclick="feedPreset('no_boron')">Boron-Free</button>
+                  <button class="btn-ghost" onclick="feedPreset('chon')">Pure CHON</button>
+                  <button class="btn-ghost" onclick="feedPreset('co2')">Require CO2</button>
+                </div>
+              </div>
+              <div id="feed-grid" class="feed-grid"></div>
+            </div>
+            <div>
+              <strong style="font-size:13px;">Thermodynamic Guardrails</strong>
+              <div style="margin-top:8px;">
+                <div class="row-2">
+                  <div><label>Max Barrier Ea (eV)</label><input id="s-ea" type="number" step="0.1" value="2.5" onchange="renderConstraintPills()" /></div>
+                  <div><label>UCB Beta (0→1)</label><input id="s-ucb" type="number" step="0.1" value="0.5" onchange="renderConstraintPills()" /></div>
+                </div>
+                <label>Forbidden Elements (auto-synced or manual)</label>
+                <input id="s-forb" type="text" placeholder="e.g. B, Cl" onchange="renderConstraintPills()" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="pfd-toolbar">
+          <div>
+            <p class="eyebrow">STANDARD ISO-10628 PROCESS FLOW DIAGRAM</p>
+            <h2 style="margin:0;">Synthesis Flowsheet</h2>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn-ghost" onclick="toggleOrientation()" title="Flip flow direction"><span class="orient-ico">&rarr;</span> <span class="orient-lbl">Horizontal</span></button>
+                <span class="seg">
+                  <button class="btn-ghost" onclick="adjustZoom(-0.15)" title="Zoom out">&minus;</button>
+                  <button class="btn-ghost zoom-lbl" onclick="adjustZoom(0)" title="Fit to window">Fit</button>
+                  <button class="btn-ghost" onclick="adjustZoom(0.15)" title="Zoom in">+</button>
+                </span>
+                <button class="btn-ghost" onclick="togglePfdTheme()">Theme: <span class="theme-lbl">Dark</span></button>
+                <button class="btn-ghost" onclick="exportCurrentSvg()">Download SVG</button>
+            
+            <button class="btn" id="btn-to-builder" style="display:none;" onclick="sendStudioToBuilder()">Continue in Interactive Builder &rarr;</button>
+          </div>
+        </div>
+        <div id="studio-kpis"></div>
+        <div id="studio-pfd" class="pfd-stage dark-bg stage-studio">
+          <div class="empty-stage">Pick a target above and the flowsheet will draw itself here.</div>
+        </div>
+        <div id="studio-inspector" class="inspector hidden"></div>
+        <div id="studio-streams" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BUILD & WATCH — chat sidebar (agent + manual controls) beside a live flowsheet -->
+    <section id="view-builder" class="view">
+      <div id="builder-grid" class="builder-grid">
+
+        <aside id="chat" class="chat" aria-label="Agent chat">
+          <div class="chat-inner">
+            <div class="chat-head">
+              <div class="chat-title">
+                <span class="chat-glyph"></span><strong>Agent</strong>
+                <span id="byok-badge" class="badge b-warn">Setup Key</span>
+              </div>
+              <div class="chat-tools">
+                <label class="switch" title="Show the agent's reasoning for every step">
+                  <input type="checkbox" id="show-reasoning" checked onchange="setReasoning(this.checked)" />
+                  <span class="track"></span><span class="switch-lbl">Reasoning</span>
+                </label>
+                <button class="icon-btn" onclick="toggleByokSetup()" title="LLM settings" aria-label="LLM settings">&#9881;</button>
+                <button class="icon-btn" onclick="setChat(false)" title="Collapse chat" aria-label="Collapse chat">&laquo;</button>
+              </div>
+            </div>
+
+            <div id="byok-setup-fields" class="chat-setup">
+              <div class="row-2">
+                <div>
+                  <label>Provider</label>
+                  <select id="byok-provider">
+                    <option value="https://openrouter.ai/api/v1/chat/completions">OpenRouter</option>
+                    <option value="https://api.openai.com/v1/chat/completions">OpenAI</option>
+                    <option value="https://api.groq.com/openai/v1/chat/completions">Groq</option>
+                  </select>
+                </div>
+                <div><label>Model</label><input id="byok-model" type="text" value="openai/gpt-4o-mini" /></div>
+              </div>
+              <label>API key <span style="opacity:.7">· stored only in this browser</span></label>
+              <div style="display:flex;gap:6px;">
+                <input id="byok-key" type="password" placeholder="sk-..." style="flex:1;" />
+                <button class="btn-ghost" onclick="saveByokLocal()">Save</button>
+              </div>
+            </div>
+
+            <div id="agent-log" class="chat-log">
+              <div class="chat-empty">
+                <div class="chat-empty-mark">&#9671;</div>
+                <p>Name a target molecule and the agent builds the plant step by step. The flowsheet draws itself beside this chat.</p>
+              </div>
+            </div>
+
+            <details id="manual-controls" class="manual">
+              <summary><span>Manual controls</span><span id="ops-count" class="badge b-info">0 ops</span></summary>
+              <div class="manual-body">
+                <div class="manual-bar">
+                  <button class="btn-ghost" onclick="undoBuilderStep()">Undo</button>
+                  <button class="btn-ghost" onclick="resetBuilder()">Reset</button>
+                  <button class="btn-ghost" onclick="askPathfinderHere()">Ask Pathfinder</button>
+                </div>
+                <div id="builder-error" class="badge b-err hidden" style="margin-top:8px;white-space:normal;border-radius:6px;padding:6px 8px;"></div>
+
+                <div class="sub-h">1. Run reactor (live surrogate preview)</div>
+                <div id="deck-reactors" style="font-size:12px;color:var(--muted);">Add &amp; mix feedstocks to see live reaction previews.</div>
+                <div class="sub-h">2. Mix active streams</div>
+                <div id="deck-mix" class="chips" style="margin:0;"></div>
+                <div class="sub-h">3. Separate / isolate component</div>
+                <div id="deck-sep"></div>
+                <div class="sub-h">4. Conditioning &amp; collect product</div>
+                <div id="deck-cond" class="chips" style="margin:0;"></div>
+                <div class="sub-h">5. Charge feedstock</div>
+                <div id="deck-feeds" class="chips" style="margin:0;"></div>
+                <details style="margin-top:14px;">
+                  <summary style="font-size:12px;color:var(--muted);">Developer: raw device operations JSON</summary>
+                  <pre id="b-json-preview" style="font-size:11px;background:#07090c;padding:8px;border-radius:6px;max-height:160px;overflow:auto;">[]</pre>
+                </details>
+              </div>
+            </details>
+
+            <div class="composer">
+              <div class="composer-row">
+                <label for="b-target">Target</label>
+                <input id="b-target" type="text" value="COC(=O)O" placeholder="SMILES, e.g. COC(=O)O" onchange="refreshBuilderStep(null)" />
+              </div>
+              <div id="b-target-preview" class="mono target-preview"></div>
+              <textarea id="b-instructions" rows="2" placeholder="Instructions — avoid boron, use CO2 + methanol, cool after exothermic steps…"></textarea>
+              <div class="composer-actions">
+                <span id="agent-state" class="badge b-info">idle</span>
+                <div style="flex:1"></div>
+                <button id="btn-stream-agent" class="btn" onclick="startLiveAgent()">Run agent &#9654;</button>
+                <button id="btn-stop-agent" class="btn btn-danger hidden" onclick="stopLiveAgent()">Stop &#9632;</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="workspace">
+          <div class="card ws-card">
+            <div class="pfd-toolbar">
+              <div class="ws-title">
+                <button id="chat-open" class="btn-ghost chat-open hidden" onclick="setChat(true)" title="Open chat">&raquo; Agent</button>
+                <div>
+                  <p class="eyebrow">LIVE FLOWSHEET</p>
+                  <h2 style="margin:0;">Real-Time ISO-10628 PFD</h2>
+                </div>
+              </div>
+              <div class="tool-row">
+                <button class="btn-ghost" onclick="toggleOrientation()" title="Flip flow direction"><span class="orient-ico">&rarr;</span> <span class="orient-lbl">Horizontal</span></button>
+                <span class="seg">
+                  <button class="btn-ghost" onclick="adjustZoom(-0.15)" title="Zoom out">&minus;</button>
+                  <button class="btn-ghost zoom-lbl" onclick="adjustZoom(0)" title="Fit to window">Fit</button>
+                  <button class="btn-ghost" onclick="adjustZoom(0.15)" title="Zoom in">+</button>
+                </span>
+                <button class="btn-ghost" onclick="togglePfdTheme()">Theme: <span class="theme-lbl">Dark</span></button>
+                <button class="btn-ghost" onclick="exportCurrentSvg()">Download SVG</button></div>
+            </div>
+            <div id="builder-kpis" class="kpi-slot"></div>
+            <div id="builder-pfd" class="pfd-stage dark-bg stage-builder"><div class="empty-stage">Run the agent, or charge a feedstock, and watch the plant assemble itself.</div></div>
+            <div id="builder-inspector" class="inspector hidden"></div>
+            <div id="builder-streams" style="margin-top:14px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- TAB 3: REACTION PROBE -->
+    <section id="view-probe" class="view">
+      <div class="card">
+        <p class="eyebrow">OPEN SURROGATE V4.1 · 1 MS TRANSITION-STATE BARRIER SCREENER</p>
+        <h2>Probe Any Reaction Pair</h2>
+        <div class="search-bar">
+          <input id="p-reactants" type="text" value="N#CCN, [OH-]" placeholder="Comma-separated reactant SMILES..." />
+          <input id="p-ucb" type="number" step="0.1" value="0.5" style="max-width:110px;" title="UCB Beta" />
+          <button id="btn-probe" class="btn" onclick="runProbe()">Probe Reaction</button>
+        </div>
+        <div class="chips">
+          <button class="chip" onclick="quickProbe('N#CCN, [OH-]')">Strecker + OH&minus;</button>
+          <button class="chip" onclick="quickProbe('C=O, C=O')">2 H2CO (Tishchenko)</button>
+          <button class="chip" onclick="quickProbe('O=C=O, CO')">CO2 + Methanol</button>
+          <button class="chip" onclick="quickProbe('C=C, O')">Ethylene + Water</button>
+          <button class="chip" onclick="quickProbe('C=O, S')">H2CO + H2S</button>
+        </div>
+        <div id="probe-out" style="margin-top:16px;color:var(--muted);font-size:13px;">Click Probe Reaction to evaluate barriers and products.</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // API origin. Same-origin by default (local harness); on the public site the Modal endpoint is passed via ?api=
+    const API = (new URLSearchParams(location.search).get("api") || window.ABIOTIC_API_BASE || "").replace(/\/+$/, "");
+    let pfdTheme = "dark";
+    let pfdZoom = 1.0;
+    let pfdFit = true;
+    let pfdOrientation = localStorage.getItem("abiotic_pfd_orient") === "vertical" ? "vertical" : "horizontal";
+    let reasoningOn = localStorage.getItem("abiotic_reasoning") !== "off";
+    let lastStudioFs = null;
+    let lastSvg = "";
+    let allFeedstocks = [];
+    let activeFeeds = new Set();
+    let requiredFeeds = new Set();
+
+    // Interactive builder state
+    let builderOps = [];
+    let builderState = null;
+    let builderLastTarget = "";
+    let agentRunning = false;
+
+    async function safePostJson(url, body, retries = 1) {
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        const r = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        const text = await r.text();
+        const isTransient = (r.status === 502 || r.status === 503 || r.status === 504 || text.startsWith('modal-http'));
+        if (isTransient && attempt < retries) {
+          await new Promise(res => setTimeout(res, 1500));
+          continue;
+        }
+        let data = null;
+        try { data = JSON.parse(text); } catch {
+          throw new Error(`HTTP ${r.status} (non-JSON): ${text.slice(0, 180)}`);
+        }
+        if (!r.ok) throw new Error(data.detail || `HTTP ${r.status}: ${text.slice(0, 180)}`);
+        return data;
+      }
+    }
+
+    function switchTab(id) {
+      document.querySelectorAll('.nav-btn').forEach((b, i) => b.classList.toggle('active', ['studio','builder','probe'][i] === id));
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + id).classList.add('active');
+      if (id === 'builder' && !builderState) refreshBuilderStep(null);
+    }
+
+    function toggleDrawer() { document.getElementById('constraints-drawer').classList.toggle('hidden'); }
+    function quickPlan(smi) { document.getElementById('s-target').value = smi; runSuggest(); }
+    function quickProbe(s) { document.getElementById('p-reactants').value = s; runProbe(); }
+
+    function rerenderPfds() {
+      if (lastStudioFs) renderFlowsheet('studio', lastStudioFs, null);
+      if (builderState && builderState.flowsheet) renderFlowsheet('builder', builderState.flowsheet, builderState.last_unit_tag);
+    }
+    function syncPfdControls() {
+      document.querySelectorAll('.zoom-lbl').forEach(el => el.textContent = pfdFit ? 'Fit' : Math.round(pfdZoom * 100) + '%');
+      document.querySelectorAll('.theme-lbl').forEach(el => el.textContent = pfdTheme === 'print' ? 'Print' : 'Dark');
+      const vert = pfdOrientation === 'vertical';
+      document.querySelectorAll('.orient-lbl').forEach(el => el.textContent = vert ? 'Vertical' : 'Horizontal');
+      document.body.classList.toggle('vertical', vert);
+      document.querySelectorAll('.pfd-stage').forEach(el => el.classList.toggle('dark-bg', pfdTheme === 'dark'));
+    }
+    function adjustZoom(delta) {
+      if (delta === 0) { pfdFit = true; pfdZoom = 1.0; }
+      else { pfdFit = false; pfdZoom = Math.max(0.4, Math.min(2.2, pfdZoom + delta)); }
+      syncPfdControls(); rerenderPfds();
+    }
+    function toggleOrientation() {
+      pfdOrientation = pfdOrientation === 'vertical' ? 'horizontal' : 'vertical';
+      localStorage.setItem('abiotic_pfd_orient', pfdOrientation);
+      syncPfdControls(); rerenderPfds();
+    }
+    function togglePfdTheme() {
+      pfdTheme = pfdTheme === 'print' ? 'dark' : 'print';
+      syncPfdControls(); rerenderPfds();
+    }
+
+    // ---- chat sidebar ----
+    function setChat(open) {
+      document.getElementById('builder-grid').classList.toggle('chat-collapsed', !open);
+      document.getElementById('chat-open').classList.toggle('hidden', open);
+      localStorage.setItem('abiotic_chat_open', open ? '1' : '0');
+    }
+    function setReasoning(on) {
+      reasoningOn = on;
+      localStorage.setItem('abiotic_reasoning', on ? 'on' : 'off');
+      document.getElementById('show-reasoning').checked = on;
+      document.querySelectorAll('#agent-log details.step').forEach(d => { if (!d.classList.contains('no-thought')) d.open = on; });
+    }
+
+    function exportCurrentSvg() {
+      if (!lastSvg) return;
+      const blob = new Blob([lastSvg], { type: "image/svg+xml;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "abiotic_iso_pfd.svg";
+      a.click();
+    }
+
+    function renderFeedGrid() {
+      const g = document.getElementById('feed-grid');
+      g.innerHTML = allFeedstocks.map(f => {
+        const isOn = activeFeeds.has(f.smiles);
+        const isReq = requiredFeeds.has(f.smiles);
+        return `<div class="feed-pill ${isOn ? 'active' : ''}" onclick="toggleFeed('${f.smiles.replace(/'/g, "\\'")}')">
+          <div><div style="font-weight:600">${f.name}</div><div class="mono" style="font-size:10px;color:var(--muted)">${f.formula_pretty}</div></div>
+          <span class="star ${isReq ? 'req' : ''}" title="Require feedstock" onclick="event.stopPropagation();toggleReqFeed('${f.smiles.replace(/'/g, "\\'")}')">&#9733;</span>
+        </div>`;
+      }).join('');
+      renderConstraintPills();
+    }
+
+    function toggleFeed(smi) {
+      if (activeFeeds.has(smi)) { activeFeeds.delete(smi); requiredFeeds.delete(smi); }
+      else activeFeeds.add(smi);
+      renderFeedGrid();
+    }
+    function toggleReqFeed(smi) {
+      if (requiredFeeds.has(smi)) requiredFeeds.delete(smi);
+      else { requiredFeeds.add(smi); activeFeeds.add(smi); }
+      renderFeedGrid();
+    }
+    function feedPreset(kind) {
+      activeFeeds.clear(); requiredFeeds.clear();
+      document.getElementById('s-forb').value = '';
+      if (kind === 'all') allFeedstocks.forEach(f => activeFeeds.add(f.smiles));
+      else if (kind === 'no_boron') {
+        allFeedstocks.filter(f => !f.smiles.includes('B')).forEach(f => activeFeeds.add(f.smiles));
+        document.getElementById('s-forb').value = 'B';
+      } else if (kind === 'chon') {
+        allFeedstocks.filter(f => !/[BClFPS]/.test(f.smiles)).forEach(f => activeFeeds.add(f.smiles));
+        document.getElementById('s-forb').value = 'B, Cl, F, P, S';
+      } else if (kind === 'co2') {
+        allFeedstocks.forEach(f => activeFeeds.add(f.smiles));
+        requiredFeeds.add('O=C=O');
+      }
+      renderFeedGrid();
+    }
+    function resetConstraints() {
+      document.getElementById('s-ea').value = '2.5';
+      document.getElementById('s-ucb').value = '0.5';
+      feedPreset('all');
+    }
+    function renderConstraintPills() {
+      const pills = [];
+      pills.push(`<span class="badge b-info">${activeFeeds.size}/${allFeedstocks.length} feedstocks</span>`);
+      pills.push(`<span class="badge b-info">Ea &le; ${document.getElementById('s-ea').value} eV</span>`);
+      const forb = document.getElementById('s-forb').value.trim();
+      if (forb) pills.push(`<span class="badge b-warn">No ${forb}</span>`);
+      if (requiredFeeds.size) pills.push(`<span class="badge b-ok">Req: ${Array.from(requiredFeeds).join(', ')}</span>`);
+      document.getElementById('active-c-pills').innerHTML = pills.join(' ');
+    }
+
+    function renderStreamTable(streams, fs) {
+      if (!streams || !streams.length) return "";
+      let topCard = "";
+      if (fs && (fs.stoichiometry || fs.mass_balance)) {
+        const st = fs.stoichiometry || {};
+        const mb = fs.mass_balance || {};
+        const neq = st.net_equation;
+        const rEqs = (st.reactor_equations || []).map(r =>
+          `<div style="margin-top:3px;"><span class="badge b-info">${r.unit}</span> <strong class="mono">${r.equation_formula}</strong> <span style="color:var(--muted)">(Ea=${r.Ea_eV} eV, dE=${r.dE_eV} eV)</span> ${r.atom_balanced ? '<span class="badge b-ok">&#10003; Balanced</span>' : ''}</div>`
+        ).join('');
+        topCard = `<div class="inspector" style="margin-bottom:12px;">
+          ${neq ? `<div style="margin-bottom:6px;"><strong>Net Overall Stoichiometry:</strong> <span class="mono" style="font-size:13.5px;color:var(--accent)">${neq.equation_formula}</span> ${neq.atom_balanced ? '<span class="badge b-ok">&#10003; Atom-Balanced</span>' : ''}</div>` : ''}
+          ${rEqs}
+          ${mb.total_feed_g_s ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:12px;" class="mono">
+            <strong>Plant Mass Balance:</strong> Feed In <strong>${mb.total_feed_g_s} g/s</strong> = Product <strong>${mb.product_g_s} g/s</strong> (${mb.product_mol_s} mol/s) + Unreacted/Purge <strong>${(mb.unreacted_in_product_g_s + mb.purge_and_byproducts_g_s).toFixed(3)} g/s</strong>
+            ${mb.mass_closure_pct !== null ? ` · <span class="badge b-ok">Closure: ${mb.mass_closure_pct}%</span>` : ''}
+          </div>` : ''}
+        </div>`;
+      }
+      const rows = streams.map(s => {
+        const imgs = (s.components || []).map(c => c.svg_data_uri ? `<img class="mol-img" src="${c.svg_data_uri}" title="${c.name} (${c.smiles})"/>` : '').join(' ');
+        const spList = (s.species_flows || []).map(sf =>
+          `<div><strong>${sf.name}</strong> <span class="mono" style="color:var(--muted)">(${sf.formula_pretty})</span> · <span class="mono" style="color:var(--accent)">${sf.mol_s} mol/s</span> (${sf.mol_pct}%) · ${sf.g_s} g/s</div>`
+        ).join('') || (s.components || []).map(c => `<strong>${c.name}</strong> (${c.formula_pretty})`).join(' + ');
+        return `<tr>
+          <td class="mono"><strong>(${s.stream_id})</strong></td>
+          <td>${imgs}</td>
+          <td>${spList}</td>
+          <td class="mono">${s.T_C} &deg;C · ${s.P_bar} bar</td>
+          <td class="mono"><strong>${s.flow_mol_s} mol/s</strong><div style="color:var(--muted);font-size:11px;">${s.mass_g_s ?? '—'} g/s</div></td>
+          <td><span class="badge ${s.role==='byproduct'?'b-warn':'b-info'}">${s.role}</span> ${s.note || ''}</td>
+        </tr>`;
+      }).join('');
+      return topCard + `<table><thead><tr><th>Stream</th><th>Structure</th><th>Species Composition (mol/s · g/s)</th><th>Conditions</th><th>Total Flow</th><th>Notes</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    function setKpis(prefix, fs) {
+      const k = fs.kpis || {}, vf = fs.value_flags || {};
+      const vals = {
+        product: fs.product ? fs.product.name : 'In Progress',
+        yield: (k.overall_yield_pct ?? '—') + '%',
+        ea: (k.max_Ea_eV ?? '—') + ' eV',
+        de: (k.net_dE_eV ?? '—') + ' eV',
+        econ: (vf.atom_economy_pct ?? '—') + '%',
+      };
+      const slot = document.getElementById(prefix + '-kpis');
+      if (!slot.firstElementChild) {
+        const items = [['product', 'Product', ''], ['yield', 'Overall Yield', ' style="color:var(--accent)"'], ['ea', 'Max Ea', ''], ['de', 'Net dE', ''], ['econ', 'Atom Econ', '']];
+        slot.innerHTML = '<div class="metric-strip">' + items.map(([key, label, st]) => `<div class="metric"><div class="k">${label}</div><div class="v" data-k="${key}"${st}></div></div>`).join('') + '</div>';
+      }
+      // Update in place: no DOM churn, so nothing flashes or reflows while the agent builds.
+      slot.querySelectorAll('.v').forEach(el => { const v = vals[el.dataset.k]; if (el.textContent !== v) el.textContent = v; });
+    }
+
+    function renderFlowsheet(prefix, fs, highlightTag, animateAll) {
+      setKpis(prefix, fs);
+      const stage = document.getElementById(prefix + '-pfd');
+      if (!fs.units || !fs.units.length) {
+        stage.__pfdSeen = null; stage.__pfdCount = 0;
+        stage.innerHTML = `<div class="empty-stage">Vessel empty — charge a feedstock or start the agent.</div>`;
+        document.getElementById(prefix + '-streams').innerHTML = '';
+        return;
+      }
+      lastSvg = window.AbioticPFD.renderPFD(stage, fs, {
+        theme: pfdTheme, zoom: pfdZoom, zoomed: !pfdFit, orientation: pfdOrientation,
+        highlightUnitTag: highlightTag, animateAll: !!animateAll,
+        onSelect: (sel) => {
+          const insp = document.getElementById(prefix + '-inspector');
+          if (!insp) return;
+          insp.classList.remove('hidden');
+          if (sel.type === 'unit') {
+            insp.innerHTML = `<strong>${sel.data.tag} (${sel.data.name})</strong> · ${sel.data.summary || ''} · Params: <code>${JSON.stringify(sel.data.params)}</code>`;
+          } else {
+            insp.innerHTML = `<strong>Stream (${sel.data.stream_id})</strong> · ${(sel.data.components||[]).map(c=>c.name).join(' + ')} · ${sel.data.T_C} &deg;C, ${sel.data.P_bar} bar`;
+          }
+        }
+      });
+      document.getElementById(prefix + '-streams').innerHTML = renderStreamTable(fs.streams, fs);
+    }
+
+    async function runSuggest() {
+      const btn = document.getElementById('btn-suggest');
+      btn.disabled = true; btn.textContent = 'Planning...';
+      try {
+        const forb = document.getElementById('s-forb').value.split(',').map(x => x.trim()).filter(Boolean);
+        const body = {
+          target_smiles: document.getElementById('s-target').value.trim(),
+          max_Ea_eV: parseFloat(document.getElementById('s-ea').value || '2.5'),
+          ucb_beta: parseFloat(document.getElementById('s-ucb').value || '0.5'),
+          forbidden_elements: forb,
+          required_feedstocks: Array.from(requiredFeeds),
+        };
+        const r = await fetch(API + '/api/v1/process/suggest', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.detail || JSON.stringify(d));
+        if (!d.solved || !d.flowsheet) {
+          document.getElementById('studio-pfd').innerHTML = `<div style="padding:24px;color:var(--amber);">No direct route found under current constraints. Try the Interactive Builder + Live Agent tab!</div>`;
+          document.getElementById('studio-streams').innerHTML = '';
+          document.getElementById('btn-to-builder').style.display = 'none';
+          return;
+        }
+        lastStudioFs = d.flowsheet;
+        renderFlowsheet('studio', d.flowsheet, null, true);
+        document.getElementById('btn-to-builder').style.display = 'inline-block';
+      } catch (e) {
+        document.getElementById('studio-pfd').innerHTML = `<div style="padding:24px;color:var(--danger);">Error: ${e.message}</div>`;
+      } finally { btn.disabled = false; btn.textContent = 'Plan Flowsheet'; }
+    }
+
+    function sendStudioToBuilder() {
+      if (!lastStudioFs) return;
+      document.getElementById('b-target').value = document.getElementById('s-target').value.trim();
+      builderOps = (lastStudioFs.operations || []).filter(o => o.op !== 'collect_product');
+      switchTab('builder');
+      refreshBuilderStep(null);
+    }
+
+    // ============ INTERACTIVE VISUAL BUILDER ============
+    async function refreshBuilderStep(nextOp) {
+      const errEl = document.getElementById('builder-error');
+      errEl.classList.add('hidden');
+      const body = {
+        operations_so_far: builderOps,
+        next_operation: nextOp,
+        target_smiles: document.getElementById('b-target').value.trim() || null,
+        ucb_beta: 0.5,
+      };
+      let d;
+      try {
+        d = await safePostJson(API + '/api/v1/process/step', body, 1);
+      } catch (e) {
+        errEl.textContent = e.message;
+        errEl.classList.remove('hidden');
+        throw e;
+      }
+      if (!d.ok && d.error) { errEl.textContent = d.error; errEl.classList.remove('hidden'); if (!agentRunning) appendAgentLog('Error', d.error); }
+      builderOps = d.operations;
+      builderState = d;
+      document.getElementById("ops-count").textContent = builderOps.length + (builderOps.length === 1 ? " op" : " ops");
+      document.getElementById('b-json-preview').textContent = JSON.stringify(builderOps, null, 2);
+      renderFlowsheet('builder', d.flowsheet, d.last_unit_tag);
+      renderActionDeck(d.legal_next_actions);
+      return d;
+    }
+
+    function renderActionDeck(legal) {
+      if (!legal) return;
+      const tpEl = document.getElementById('b-target-preview');
+      if (tpEl) {
+        tpEl.textContent = legal.target_preview
+          ? `Resolved target: ${legal.target_preview.name} (${legal.target_preview.formula_pretty}) · ${legal.target_preview.smiles}`
+          : '';
+      }
+      // 1. Reactors with live Surrogate v4.1 previews!
+      const rDiv = document.getElementById('deck-reactors');
+      if (legal.reactable_streams && legal.reactable_streams.length) {
+        rDiv.innerHTML = legal.reactable_streams.map(rx => {
+          const op = { op: "react", device: rx.device, inlet: rx.stream_id };
+          const cls = rx.produces_target ? "deck-btn target-hit" : "deck-btn";
+          return `<button class="${cls}" onclick='refreshBuilderStep(${JSON.stringify(op)})'>
+            <div><strong>${rx.device_name}</strong> on (${rx.stream_id}) &rarr; <span style="color:var(--accent)">${rx.predicted_product_names.join(' + ')}</span></div>
+            <span class="badge b-info">Ea=${rx.Ea_eV}</span>
+          </button>`;
+        }).join('');
+      } else {
+        rDiv.innerHTML = `<div style="color:var(--muted);font-size:12px;">No reactive streams yet — charge &amp; mix feedstocks below.</div>`;
+      }
+
+      // 2. Mixable pairs
+      document.getElementById('deck-mix').innerHTML = (legal.mixable_pairs || []).map(p => {
+        const op = { op: "mix", inlets: p };
+        return `<button class="chip" onclick='refreshBuilderStep(${JSON.stringify(op)})'>Mix (${p[0]}) + (${p[1]})</button>`;
+      }).join('') || `<span style="font-size:12px;color:var(--muted);">Need 2+ active streams to mix.</span>`;
+
+      // 3. Separable streams
+      document.getElementById('deck-sep').innerHTML = (legal.separable_streams || []).map(sp =>
+        sp.keep_species_options.map(opt => {
+          const op = { op: "separate", device: sp.recommended_device, inlet: sp.stream_id, keep_species: opt.smiles };
+          return `<button class="deck-btn ${opt.is_target?'target-hit':''}" onclick='refreshBuilderStep(${JSON.stringify(op)})'>
+            <span>Isolate <strong>${opt.name}</strong> from (${sp.stream_id})</span>
+            <span class="badge b-info">${sp.recommended_device}</span>
+          </button>`;
+        }).join('')
+      ).join('') || `<span style="font-size:12px;color:var(--muted);">No multi-component streams to separate.</span>`;
+
+      // 4. Conditioning & Collect
+      let cHtml = (legal.collectable_streams || []).map(c => {
+        const op = { op: "collect_product", inlet: c.stream_id };
+        return `<button class="btn" style="padding:6px 10px;font-size:12px;" onclick='refreshBuilderStep(${JSON.stringify(op)})'>Collect (${c.stream_id}): ${c.name}${c.matches_target?' &#10003;':''}</button>`;
+      }).join(' ');
+      cHtml += (legal.conditionable_streams || []).slice(-2).map(sid =>
+        `<button class="chip" onclick='refreshBuilderStep(${JSON.stringify({op:"condition",device:"heat_exchanger",inlet:sid})})'>+ Cooler on (${sid})</button>`
+      ).join(' ');
+      document.getElementById('deck-cond').innerHTML = cHtml || `<span style="font-size:12px;color:var(--muted);">—</span>`;
+
+      // 5. Feedstocks
+      document.getElementById('deck-feeds').innerHTML = (legal.available_feeds || []).map(f => {
+        const op = { op: "charge_feed", species: f.smiles };
+        return `<button class="chip" onclick='refreshBuilderStep(${JSON.stringify(op)})'>+ ${f.name} (${f.formula_pretty})</button>`;
+      }).join('');
+    }
+
+    function undoBuilderStep() { if (builderOps.length) { builderOps.pop(); refreshBuilderStep(null); } }
+    function resetBuilder() { builderOps = []; refreshBuilderStep(null); }
+
+    async function askPathfinderHere() {
+      const t = document.getElementById('b-target').value.trim();
+      if (!t) return;
+      const r = await fetch(API + '/api/v1/process/suggest', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ target_smiles: t }) });
+      const d = await r.json();
+      if (d.solved && d.flowsheet) {
+        builderOps = d.flowsheet.operations;
+        refreshBuilderStep(null);
+      } else alert("Pathfinder could not find a direct route for " + t);
+    }
+
+    // ============ LIVE-STREAMING CLIENT-SIDE BYOK AGENT ============
+    function toggleByokSetup() {
+      document.getElementById("byok-setup-fields").classList.toggle("hidden");
+    }
+    function updateByokBadge() {
+      const key = (document.getElementById("byok-key").value || "").trim();
+      const model = (document.getElementById("byok-model").value || "").trim();
+      const b = document.getElementById("byok-badge");
+      if (key) {
+        b.className = "badge b-ok";
+        b.textContent = "Ready · " + (model.split("/").pop() || "LLM");
+      } else {
+        b.className = "badge b-warn";
+        b.textContent = "Setup Key";
+      }
+    }
+    function saveByokLocal() {
+      localStorage.setItem("abiotic_byok_url", document.getElementById("byok-provider").value);
+      localStorage.setItem("abiotic_byok_model", document.getElementById("byok-model").value);
+      localStorage.setItem("abiotic_byok_key", document.getElementById("byok-key").value);
+      updateByokBadge();
+      if (document.getElementById("byok-key").value.trim()) {
+        document.getElementById("byok-setup-fields").classList.add("hidden");
+      }
+      if (document.getElementById("byok-key").value.trim()) appendAgentLog("System", "API key saved locally in this browser.");
+    }
+    const escHtml = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    function chatPush(html) {
+      const box = document.getElementById('agent-log');
+      const empty = box.querySelector('.chat-empty'); if (empty) empty.remove();
+      const th = box.querySelector('.thinking'); if (th) th.remove();
+      box.insertAdjacentHTML('beforeend', html);
+      if (agentRunning) box.insertAdjacentHTML('beforeend', `<div class="thinking"><span></span><span>thinking<i>.</i><i>.</i><i>.</i></span></div>`);
+      box.scrollTop = box.scrollHeight;
+    }
+    function appendAgentUser(target, instructions) {
+      chatPush(`<div class="msg-user"><div class="mono">${escHtml(target)}</div>${instructions ? `<div class="instr">${escHtml(instructions)}</div>` : ''}</div>`);
+    }
+    function describeOp(op) {
+      if (!op) return 'No action';
+      const feed = (smi) => { const f = allFeedstocks.find(x => x.smiles === smi); return escHtml(f ? f.name : smi); };
+      switch (op.op) {
+        case 'charge_feed': return `Charge <strong>${feed(op.species)}</strong>`;
+        case 'mix': return `Mix (${(op.inlets || []).join(') + (')})`;
+        case 'react': return `React on (${op.inlet}) · ${escHtml((op.device || '').replace(/_/g, ' '))}`;
+        case 'separate': return `Isolate <strong>${feed(op.keep_species)}</strong> from (${op.inlet})`;
+        case 'condition': return `Condition (${op.inlet}) · ${escHtml((op.device || '').replace(/_/g, ' '))}`;
+        case 'collect_product': return `Collect product (${op.inlet})`;
+        default: return escHtml(op.op || JSON.stringify(op));
+      }
+    }
+    function appendAgentStep(step, thought, op) {
+      const has = !!(thought && String(thought).trim());
+      chatPush(`<details class="step${has ? '' : ' no-thought'}"${has && reasoningOn ? ' open' : ''}><summary><span class="step-n">${step}</span><span class="step-act">${describeOp(op)}</span></summary>${has ? `<div class="step-thought">${escHtml(thought)}</div>` : ''}</details>`);
+    }
+    function appendAgentLog(who, msg) {
+      const kind = /^done$/i.test(who) ? 'done' : /^error$/i.test(who) ? 'error' : /^recover$/i.test(who) ? 'recover' : 'system';
+      if (kind === 'done') chatPush(`<div class="msg-result">${msg}</div>`);
+      else chatPush(`<div class="msg-note k-${kind}">${kind === 'recover' ? 'Engine feedback: ' : ''}${msg}</div>`);
+    }
+    function stopLiveAgent() { agentRunning = false; }
+
+    async function startLiveAgent() {
+      const key = document.getElementById("byok-key").value.trim();
+      if (!key) { document.getElementById("byok-setup-fields").classList.remove("hidden"); setChat(true); appendAgentLog("System", "Add your API key in settings (⚙) to run the agent. It stays in this browser."); document.getElementById("byok-key").focus(); return; }
+      const url = document.getElementById("byok-provider").value;
+      const model = document.getElementById("byok-model").value.trim();
+      const target = document.getElementById("b-target").value.trim();
+      if (!target) { alert("Enter a target SMILES."); return; }
+
+      agentRunning = true; document.body.classList.add("agent-live");
+      { const s = document.getElementById("agent-state"); s.className = "badge b-ok"; s.textContent = "running"; }
+      setChat(true);
+      document.getElementById("btn-stream-agent").classList.add("hidden");
+      document.getElementById("btn-stop-agent").classList.remove("hidden");
+      document.getElementById("agent-log").innerHTML = "";
+      const prevCompleted = builderState && builderState.flowsheet && builderState.flowsheet.status === "completed";
+      if (builderOps.length > 0 && (target !== builderLastTarget || prevCompleted)) {
+        builderOps = [];
+        appendAgentLog("System", `Auto-reset previous flowsheet for new target <code>${target}</code>.`);
+      }
+      builderLastTarget = target;
+      appendAgentUser(target, (document.getElementById("b-instructions").value || "").trim());
+
+      let st = await refreshBuilderStep(null);
+      for (let step = 1; step <= 12 && agentRunning; step++) {
+        const legal = st.legal_next_actions;
+        if (legal.target_reached) {
+          appendAgentLog("DONE", `Target <code>${escHtml(target)}</code> synthesized and collected.`);
+          break;
+        }
+        const userInstructions = (document.getElementById("b-instructions").value || "").trim();
+        const sys = `You are a chemical process agent building an ISO PFD step-by-step toward target SMILES "${target}".
+${userInstructions ? "User Instructions: " + userInstructions : ""}
+Return ONLY a JSON object: {"thought": "1 short sentence", "op": <EXACT_OP_OBJECT>}
+EXACT_OP_OBJECT must use ONE of these exact schemas:
+- {"op": "charge_feed", "species": "O=C=O"}
+- {"op": "mix", "inlets": [1, 2]}
+- {"op": "react", "device": "packed_bed_reactor", "inlet": 3}
+- {"op": "separate", "device": "condenser_flash", "inlet": 4, "keep_species": "COC(=O)O"}
+- {"op": "condition", "device": "heat_exchanger", "inlet": 4}
+- {"op": "collect_product", "inlet": 4}
+Rules:
+- Use ONLY stream IDs and species from legal_next_actions. Never reuse a consumed or collected stream.
+- React 2-component mixtures BEFORE adding a 3rd feedstock (the reaction engine fires cleanly on 2-component mixtures; always check ready_to_react_now right after mixing 2 streams).
+- Conditioning units (heat_exchanger, compressor) adjust T/P for plant accounting ONLY — they NEVER change reaction products. Never chain condition ops.
+- Do NOT repeat any mixture already listed in already_tried_mixtures; if a mixture decomposes or is inert, pick a different co-reactant.
+- If ready_to_react_now has produces_target=true, run it immediately. If separable_streams has is_target=true, separate it. If collectable_streams has matches_target=true, collect_product.`;
+
+        const stateSummary = {
+          step,
+          last_error: st.error,
+          ready_to_react_now: legal.reactable_streams,
+          already_tried_mixtures: legal.already_tried_mixtures,
+          active_streams: legal.active_streams,
+          mixable_pairs: legal.mixable_pairs,
+          separable_streams: legal.separable_streams,
+          collectable_streams: legal.collectable_streams,
+          available_feeds: legal.available_feeds.map(f => `${f.smiles} (${f.name})`),
+        };
+
+        try {
+          const resp = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
+            body: JSON.stringify({
+              model, temperature: 0.15,
+              messages: [{ role: "system", content: sys }, { role: "user", content: JSON.stringify(stateSummary) }]
+            })
+          });
+          const data = await resp.json();
+          const txt = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || "";
+          const m = txt.match(/\{[\s\S]*\}/);
+          if (!m) throw new Error("LLM returned non-JSON: " + txt.slice(0, 120));
+          const choice = JSON.parse(m[0]);
+          appendAgentStep(step, choice.thought, choice.op);
+          st = await refreshBuilderStep(choice.op);
+          if (!st.ok) appendAgentLog("Recover", `Engine feedback: ${st.error}`);
+        } catch (e) {
+          appendAgentLog("Error", e.message);
+          break;
+        }
+      }
+      agentRunning = false; document.body.classList.remove("agent-live");
+      { const s = document.getElementById("agent-state"); s.className = "badge b-info"; s.textContent = "finished"; const th = document.querySelector("#agent-log .thinking"); if (th) th.remove(); }
+      document.getElementById("btn-stream-agent").classList.remove("hidden");
+      document.getElementById("btn-stop-agent").classList.add("hidden");
+    }
+
+    async function runProbe() {
+      const btn = document.getElementById('btn-probe');
+      btn.disabled = true; btn.textContent = 'Probing...';
+      try {
+        const reactants = document.getElementById('p-reactants').value.split(',').map(x => x.trim()).filter(Boolean);
+        const ucb_beta = parseFloat(document.getElementById('p-ucb').value || '0.5');
+        const r = await fetch(API + '/api/v1/probe', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ reactants, ucb_beta }) });
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.detail || JSON.stringify(d));
+        let rows = '';
+        for (const [reg, o] of Object.entries(d.outcomes)) {
+          rows += `<tr><td class="mono">${reg}</td><td><span class="badge ${o.status==='reacted'?'b-ok':'b-warn'}">${o.status}</span></td><td class="mono">${o.Ea}</td><td class="mono">${o.dE}</td><td class="mono">${o.Ea_std}</td><td><span class="badge b-info">${o.confidence_tier}</span></td><td class="mono">${(o.products||[]).join(' + ') || '—'}</td></tr>`;
+        }
+        document.getElementById('probe-out').innerHTML = `
+          <div class="metric-strip">
+            <div class="metric"><div class="k">Reactants</div><div class="v">${d.reactants.join(' + ')}</div></div>
+            <div class="metric"><div class="k">Latency</div><div class="v">${d.elapsed_ms} ms</div></div>
+          </div>
+          <table><thead><tr><th>Regime</th><th>Status</th><th>Ea (eV)</th><th>dE (eV)</th><th>Ea std</th><th>Conf</th><th>Products</th></tr></thead><tbody>${rows}</tbody></table>`;
+      } catch (e) {
+        document.getElementById('probe-out').innerHTML = `<span class="badge b-err">ERROR</span> ${e.message}`;
+      } finally { btn.disabled = false; btn.textContent = 'Probe Reaction'; }
+    }
+
+    async function init() {
+      if (localStorage.getItem("abiotic_byok_url")) document.getElementById("byok-provider").value = localStorage.getItem("abiotic_byok_url");
+      if (localStorage.getItem("abiotic_byok_model")) document.getElementById("byok-model").value = localStorage.getItem("abiotic_byok_model");
+      if (localStorage.getItem("abiotic_byok_key")) {
+        document.getElementById("byok-key").value = localStorage.getItem("abiotic_byok_key");
+        document.getElementById("byok-setup-fields").classList.add("hidden");
+      }
+      updateByokBadge();
+      if (API) { document.getElementById("lnk-docs").href = API + "/docs"; document.getElementById("lnk-devices").href = API + "/api/v1/devices"; }
+      syncPfdControls();
+      document.getElementById("show-reasoning").checked = reasoningOn;
+      setChat(localStorage.getItem("abiotic_chat_open") !== "0");
+      try {
+        let hd = null, lastErr = null;
+        for (let i = 0; i < 4 && !hd; i++) {
+          try { const hr = await fetch(API + '/api/v1/health'); if (!hr.ok) throw new Error('HTTP ' + hr.status); hd = await hr.json(); }
+          catch (e) { lastErr = e; await new Promise(r => setTimeout(r, 2500)); }
+        }
+        if (!hd) throw lastErr;
+        allFeedstocks = hd.feedstocks || [];
+        allFeedstocks.forEach(f => activeFeeds.add(f.smiles));
+        renderFeedGrid();
+        document.getElementById('health-status').textContent = `ONLINE · ${hd.models.join(' + ')} · ${allFeedstocks.length} feedstocks`;
+      } catch (e) {
+        document.getElementById('health-status').textContent = 'OFFLINE: ' + e;
+      }
+    }
+    init();
+  </script>
+</body>
+</html>

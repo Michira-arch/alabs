@@ -235,6 +235,7 @@ export default function AdvancePage() {
             <Link to="/research/beyond-memorization-core-physics" className="adv-btn adv-btn-ghost">
               Read Full Note →
             </Link>
+            <Link to="/playground" className="adv-btn adv-btn-outline">Try it in the Playground →</Link>
           </div>
         </div>
 

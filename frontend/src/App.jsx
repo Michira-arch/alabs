@@ -27,6 +27,7 @@ import ResearchLayout from './research/ResearchLayout'
 import ResearchIndex from './research/ResearchIndex'
 import ArticleView from './research/ArticleView'
 import AdvancePage from './advance/AdvancePage'
+import PlaygroundPage from './playground/PlaygroundPage'
 
 /* AbioCore (platform) */
 import PlatformLayout from './platform/PlatformLayout'
@@ -96,6 +97,8 @@ export default function App() {
           <Route index element={<AdvancePage />} />
         </Route>
 
+        {/* Playground: live pathway engine (Modal-backed) */}
+        <Route path="/playground" element={<PlaygroundPage />} />
         {/* Abiotic Nutrition sub-domain (formerly Machine startup website) */}
         <Route path="/nutrition" element={<MachineLayout />}>
           <Route index element={<Home />} />
